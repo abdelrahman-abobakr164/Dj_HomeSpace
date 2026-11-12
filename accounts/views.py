@@ -132,7 +132,7 @@ def date_dicision(request, action, schedule_id):
             receiver=request.user,
             status="Pending",
         )
-        
+         
         if schedule.schedule_date < timezone.localdate():
             messages.error(request, "This date has passed, it's too late.")
             return redirect("scheduled-viewing")

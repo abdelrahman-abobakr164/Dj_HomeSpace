@@ -1,7 +1,11 @@
-from django.urls import path
+from django.urls import path, include
 from .views import *
 from .api import *
+from rest_framework.routers import SimpleRouter
 
+router = SimpleRouter()
+router.register("properties", PropertyViewSet, basename="property")
+router.register("schedules", ScheduleViewSet, basename="schedules")
 
 urlpatterns = [
     path("", index, name="index"),
@@ -16,10 +20,5 @@ urlpatterns = [
     path("property/<uuid:id>/", property_detail, name="property"),
     path("service/<str:slug>/", service_detail, name="service"),
     # API
-    path("rest-property-list/", PropertyList.as_view(), name="api_property_list"),
-    path(
-        "rest-property-detail/<uuid:id>/",
-        PropertyDetail.as_view(),
-        name="api_property_detail",
-    ),
+    path("api/v1/", include(router.urls)),
 ]
