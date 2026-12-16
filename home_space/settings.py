@@ -30,6 +30,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "django.contrib.sites",
     "core",
+    "support",
     "allauth",
     "allauth.account",
     "allauth.socialaccount",

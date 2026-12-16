@@ -1,6 +1,5 @@
 from django.db.models import Q
 from django.conf import settings
-from django.http import QueryDict
 from django.utils import timezone
 from django.db import transaction
 from django.contrib import messages

@@ -3,12 +3,11 @@ from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator, EmptyPage
 from django.core.exceptions import PermissionDenied
 from django.contrib.auth import get_user_model
-from django.db.models import Q, QuerySet
 from django.contrib import messages
 from django.core.cache import cache
 from django.db import transaction
 from django.conf import settings
-from decimal import Decimal
+from django.db.models import Q
 
 from core.forms import *
 from core.models import *
@@ -19,21 +18,17 @@ User = get_user_model()
 
 
 def index(request):
-    premium = Property.objects.filter(Q(meter__gte=5000)).select_related("category")[:1]
-    rental = Property.objects.filter(Q(rent__gte=2000)).select_related("category")[:2]
-    disproperties = Property.objects.filter(discount_price__gte=1000000).select_related(
-        "category"
-    )[:1]
-    allproperties = Property.objects.filter(price__gte=100000).select_related(
-        "category"
-    )[:1]
-    properties = Property.objects.all().select_related("category")
+    properties = Property.objects.select_related("category")
+    premium = properties.filter(meter__gte=5000)[:1]
+    rental = properties.filter(rent__gte=2000)[:2]
+    discount_properties = properties.filter(discount_price__gte=1000000)[:1]
+    all_properties = properties.filter(price__gte=100000)[:1]
 
     context = {
         "rental": rental,
         "premium": premium,
-        "disproperties": disproperties,
-        "properties": allproperties,
+        "disproperties": discount_properties,
+        "properties": all_properties,
         "ps": properties,
     }
     return render(request, "core/index.html", context)

@@ -42,3 +42,4 @@ Thumbs.db
 *.seed
 *.pid.lock
 __docker_build__/
+todo
