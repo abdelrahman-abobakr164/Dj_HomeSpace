@@ -30,7 +30,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "django.contrib.sites",
     "core",
-    "support",
+    "assistant",
     "allauth",
     "allauth.account",
     "allauth.socialaccount",
@@ -121,8 +121,16 @@ REST_FRAMEWORK = {
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 12,
     "DEFAULT_THROTTLE_CLASSES": ["rest_framework.throttling.AnonRateThrottle"],
-    "DEFAULT_THROTTLE_RATES": {"anon": "60/min", "schedule": "10/hour"},
+    "DEFAULT_THROTTLE_RATES": {
+        "anon": "60/min",
+        "schedule": "10/hour",
+        "assistant": "30/hour",
+    },
 }
+
+GEMINI_API_KEY = env("GEMINI_API_KEY", default="")
+ASSISTANT_MODEL = env("ASSISTANT_MODEL", default="gemini-3.5-flash")
+ASSISTANT_THINKING_LEVEL = env("ASSISTANT_THINKING_LEVEL", default="medium")
 
 
 SOCIALACCOUNT_STORE_TOKENS = True
@@ -216,12 +224,12 @@ ACCOUNT_USERNAME_BLACKLIST = [
     "moderator",
     "staff",
     "superuser",
-    "support",
+    "assistant",
     "help",
     "root",
 ]
 
-EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 EMAIL_HOST = "smtp.gmail.com"
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True

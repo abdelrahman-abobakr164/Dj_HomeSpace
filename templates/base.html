@@ -28,6 +28,8 @@
 </head>
 
 <body class="index-page">
+  <link rel="stylesheet" href="{% static 'assets/css/chat.css' %}">
+
     <style>
       #alert_div{
         position: fixed;
@@ -62,7 +64,9 @@
 
     <!-- Scroll Top -->
     <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-
+    
+    {% include 'chat.html' %}
+    
     <!-- Preloader -->
     <div id="preloader"></div>
 
@@ -91,6 +95,7 @@
     
     <script src="{% static 'assets/js/main.js' %}"></script>
     <script src="{% static 'assets/js/validation_js.js' %}"></script>
+    <script src="{% static 'assets/js/chat.js' %}" defer></script>
 
 </body>
 

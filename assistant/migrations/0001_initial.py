@@ -31,7 +31,7 @@ class Migration(migrations.Migration):
                 ('event_type', models.CharField(choices=[('support', 'Support'), ('tool_call', 'Tool Call'), ('tool_result', 'Tool Result'), ('manager', 'Manager Agent'), ('risk', 'Risk Agent'), ('final', 'Final Reply')], max_length=20)),
                 ('message', models.TextField()),
                 ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('conversation', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='agentlogs', to='support.conversation')),
+                ('conversation', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='agentlogs', to='assistant.conversation')),
             ],
         ),
         migrations.CreateModel(
@@ -41,7 +41,7 @@ class Migration(migrations.Migration):
                 ('role', models.CharField(choices=[('user', 'User'), ('agent', 'Agent')], max_length=100)),
                 ('content', models.TextField()),
                 ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('conversation', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='messages', to='support.conversation')),
+                ('conversation', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='messages', to='assistant.conversation')),
             ],
         ),
     ]

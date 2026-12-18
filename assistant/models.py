@@ -30,14 +30,6 @@ class Conversation(models.Model):
 
 
 class Message(models.Model):
-    """One turn, stored exactly as the LLM API wants it.
-
-    content is either a plain string (a real user message) or a list of
-    blocks (text / tool_use / tool_result). Replaying history is then just
-    [{"role": m.role, "content": m.content}, ...] and the tool calls stay
-    in the database as an audit trail.
-    """
-
     class Role(models.TextChoices):
         USER = "user", "User"
         ASSISTANT = "assistant", "Assistant"
@@ -63,7 +55,7 @@ class Message(models.Model):
         if isinstance(self.content, str):
             return self.content
         parts = [b.get("text", "") for b in self.content if b.get("type") == "text"]
-        return "\n".join(p for p in parts if p).strip()
+        return "".join(parts).strip()
 
     @property
     def is_visible(self):

@@ -8,9 +8,6 @@ from .models import Conversation
 logger = logging.getLogger(__name__)
 
 
-# acks_late=False: if the worker dies mid-run, Celery must NOT run it again.
-# A re-run could repeat a write tool. The conversation is marked "stale"
-# by services.py after a few minutes and the user can simply send again.
 @shared_task(acks_late=False, soft_time_limit=90, time_limit=120)
 def run_assistant(conversation_id):
     try:

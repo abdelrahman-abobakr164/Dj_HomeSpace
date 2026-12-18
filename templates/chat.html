@@ -1,0 +1,81 @@
+{% load static %}{% if request.user.is_authenticated %}
+{# HomeSpace chat widget. Include once in base.html:  {% include "assistant/chat_widget.html" %} #}
+<link rel="stylesheet" href="{% static 'assistant/chat.css' %}">
+
+<div id="hs-chat" class="hs-chat"
+     data-api="{% url 'assistant-conversation-list' %}"
+     data-user="{{ request.user.pk }}"
+     data-csrf="{{ csrf_token }}">
+
+  <!-- Floating icon -->
+  <button type="button" class="hs-chat__fab" aria-label="Open chat assistant"
+          aria-expanded="false" aria-controls="hs-chat-panel" title="Ask HomeSpace AI">
+    <svg class="hs-chat__icon-open" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6.6l-3.9 3.3a.5.5 0 0 1-.82-.38V17H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>
+      <circle cx="8.5" cy="10.5" r="1.15" class="hs-chat__dot"/>
+      <circle cx="12" cy="10.5" r="1.15" class="hs-chat__dot"/>
+      <circle cx="15.5" cy="10.5" r="1.15" class="hs-chat__dot"/>
+    </svg>
+    <svg class="hs-chat__icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M6 9l6 6 6-6"/>
+    </svg>
+  </button>
+
+  <!-- Chat window -->
+  <section id="hs-chat-panel" class="hs-chat__panel" role="dialog" aria-modal="false"
+           aria-label="HomeSpace assistant" hidden>
+    <header class="hs-chat__header">
+      <span class="hs-chat__avatar" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 3.2 3 10.6V20a1 1 0 0 0 1 1h5.5v-6h5v6H20a1 1 0 0 0 1-1v-9.4z"/></svg>
+      </span>
+      <span class="hs-chat__titles">
+        <strong class="hs-chat__title">HomeSpace Assistant</strong>
+        <small class="hs-chat__subtitle">AI help for finding a property</small>
+      </span>
+      <button type="button" class="hs-chat__icon-btn hs-chat__new" aria-label="Start a new chat" title="New chat">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <button type="button" class="hs-chat__icon-btn hs-chat__close" aria-label="Close chat" title="Close">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+
+    <div class="hs-chat__log" role="log" aria-live="polite" aria-relevant="additions">
+      <div class="hs-chat__welcome">
+        <div class="hs-msg hs-msg--assistant">
+          <div class="hs-msg__body">
+            <p>Hi! I can help you find a property to rent or buy, answer questions about a listing, and send a viewing request.</p>
+          </div>
+        </div>
+        <div class="hs-chat__chips">
+          <button type="button" class="hs-chat__chip" data-prompt="Show me apartments for rent">Apartments for rent</button>
+          <button type="button" class="hs-chat__chip" data-prompt="Show me villas for sale">Villas for sale</button>
+          <button type="button" class="hs-chat__chip" data-prompt="Show my viewing requests">My viewing requests</button>
+        </div>
+      </div>
+      <div class="hs-msg hs-msg--assistant hs-typing" hidden role="status" aria-label="The assistant is typing">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <div class="hs-chat__error" role="alert" hidden>
+      <span class="hs-chat__error-text"></span>
+      <button type="button" class="hs-chat__retry" hidden>Try again</button>
+    </div>
+
+    <form class="hs-chat__form" autocomplete="off">
+      <textarea class="hs-chat__input" rows="1" maxlength="1000" dir="auto"
+                placeholder="Ask about properties…" aria-label="Your message"></textarea>
+      <button type="submit" class="hs-chat__send" aria-label="Send message" disabled>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6 3 10l12 2-12 2z"/></svg>
+      </button>
+    </form>
+    <p class="hs-chat__note">
+      <span>AI can make mistakes. Check details before you book.</span>
+      <span class="hs-chat__count" aria-hidden="true"></span>
+    </p>
+  </section>
+</div>
+
+<script src="{% static 'assistant/chat.js' %}" defer></script>
+{% endif %}

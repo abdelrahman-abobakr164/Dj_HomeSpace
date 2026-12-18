@@ -24,7 +24,6 @@ def send_user_message(*, user, text, conversation_id=None):
     if conversation_id is None:
         conv = Conversation.objects.create(user=user, title=text[:80])
     else:
-        # Lock the row: two quick sends must not start two runs.
         conv = Conversation.objects.select_for_update().get(
             pk=conversation_id, user=user
         )

@@ -8,7 +8,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('support', '0001_initial'),
+        ('assistant', '0001_initial'),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
     ]
 
@@ -81,7 +81,7 @@ class Migration(migrations.Migration):
         ),
         migrations.AddIndex(
             model_name='message',
-            index=models.Index(fields=['conversation', 'id'], name='support_mes_convers_c0031e_idx'),
+            index=models.Index(fields=['conversation', 'id'], name='assistant_mes_convers_c0031e_idx'),
         ),
         migrations.DeleteModel(
             name='AgentLog',

@@ -275,7 +275,7 @@ TOOLS = [
         "name": "request_viewing",
         "description": (
             "Send a viewing request to the property owner for the current user. "
-            "Only call it after the user clearly confirmed the property and the date."
+            "Only call it after the user clearly confirmed the property and the date and the purpose of viewing."
         ),
         "input_schema": {
             "type": "object",
@@ -305,6 +305,7 @@ REGISTRY = {
 
 
 def run_tool(name, tool_input, user):
+    """Run one tool call. Returns (json_text, is_error). Never raises."""
     func = REGISTRY.get(name)
     if func is None:
         return json.dumps({"error": f"Unknown tool: {name}."}), True
